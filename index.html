@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TacWeave uses a memory of past contact and predictions of future touch to improve vision-language-action policies for contact-rich manipulation.">
+  <meta name="theme-color" content="#153e32">
+  <title>TacWeave | Remembering Touch to Act, Predicting Touch to Learn</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="media.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner wrap">
+      <a class="wordmark" href="#top">Tac<span>Weave</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#method">Method</a><a href="#demonstrations">Demos</a><a href="#results">Results</a><a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Tactile vision–language–action</p>
+        <h1 id="hero-title">Remembering touch<br><em class="green">to act.</em><br>Predicting touch<br><em class="orange">to learn.</em></h1>
+        <p class="hero-description">TacWeave helps robots manipulate objects by remembering earlier contact and learning to predict what their fingertips will sense next.</p>
+        <div class="actions">
+          <a class="button primary" href="#demonstrations"><span class="play-icon" aria-hidden="true"></span>Watch demos</a>
+          <a class="button secondary" href="https://github.com/git-rain953/TacWeave" target="_blank" rel="noopener">Project on GitHub</a>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <div class="hero-photo"><img src="assets/platforms.webp" alt="Franka Research 3 robot and the camera and tactile sensors used in the real-world experiments" fetchpriority="high"></div>
+        <figcaption><strong>Real-robot setup</strong><span>Franka Research 3 · Bilateral GelSight Mini</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="metrics wrap" aria-label="Headline results for TacWeave with π₀.₅">
+      <div><strong>82.13<span>%</span></strong><p>Simulation success</p><small>8 UniVTAC tasks · π₀.₅ + TacWeave</small></div>
+      <div><strong>70.00<span>%</span></strong><p>Real-robot success</p><small>6 physical tasks · π₀.₅ + TacWeave</small></div>
+      <div><strong>+22.75<span>pp</span></strong><p>Simulation gain</p><small>Over vision-only π₀.₅</small></div>
+      <div><strong>12<span>slots</span></strong><p>Tactile memory</p><small>3 recent + 9 archived observations</small></div>
+    </section>
+
+    <section class="intro section wrap" aria-labelledby="intro-title">
+      <div class="section-heading">
+        <p class="eyebrow">Overview</p>
+        <h2 id="intro-title">What does touch add to vision?</h2>
+        <p>A camera can miss a slip at the fingertip. Touch reveals it, but a short observation window can lose that evidence before the robot needs it.</p>
+        <p>TacWeave keeps selected observations of earlier contact to guide the next action. During training, the robot also learns to predict how contact will change after it acts.</p>
+      </div>
+      <figure class="paper-figure">
+        <button type="button" class="image-zoom" data-image="assets/motivation.webp" data-title="Past and future touch in TacWeave" aria-label="Enlarge the past and future touch figure">
+          <img src="assets/motivation.webp" alt="Past, present and future contact, with tactile memory conditioning actions and future contact supervising action features" loading="lazy" width="2400" height="1661">
+        </button>
+        <figcaption>How past and future tactile observations enter the policy.</figcaption>
+      </figure>
+    </section>
+
+    <section id="method" class="method section" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Method</p>
+          <h2 id="method-title">How TacWeave uses touch</h2>
+          <p>A frozen AnyTouch encoder connects the two tactile fingertips to the VLA action expert.</p>
+        </div>
+        <div class="method-columns">
+          <article>
+            <p class="method-tag green">STM · Training and inference</p>
+            <h3>Spatiotemporal Tactile Memory</h3>
+            <p><b>Exemplar Tactile Memory</b> keeps three recent observations and nine archive entries. It merges adjacent intervals using feature similarity and contact changes, retaining an observed exemplar from each merged interval.</p>
+            <p><b>Structured Memory Readout</b> retrieves the same fingertip and pad position across time, then combines evidence from nearby positions and the opposite fingertip. A learned gate controls how much memory contributes.</p>
+          </article>
+          <article>
+            <p class="method-tag orange">CEL · Training only</p>
+            <h3>Contact Evolution Learning</h3>
+            <p>Memory-enhanced tactile tokens and ten future queries read action-expert features through layer-wise self-attention and cross-attention.</p>
+            <p>Predicting tactile state and change at ten future horizons supervises the action representation. At inference, the policy acts with tactile memory and the trained action expert.</p>
+          </article>
+        </div>
+        <figure class="paper-figure architecture">
+          <button type="button" class="image-zoom" data-image="assets/framework.webp" data-title="TacWeave architecture" aria-label="Enlarge model architecture">
+            <img src="assets/framework.webp" alt="TacWeave architecture linking the vision-language model, action expert, tactile memory and contact prediction" loading="lazy" width="2400" height="1607">
+          </button>
+          <figcaption><span>The π₀.₅ configuration uses 20 tactile tokens and an 18-block CEL branch.</span> <a href="assets/framework.pdf" target="_blank" rel="noopener">Open vector figure</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="demonstrations" class="demos section" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Demonstrations</p>
+          <h2 id="demo-title">Six tasks on the real robot</h2>
+          <p>See each trial from two external cameras, the wrist camera and both tactile fingertips.</p>
+        </div>
+        <div class="demo-layout">
+          <div class="video-stage">
+            <video id="demo-video" controls playsinline preload="metadata" poster="assets/insertion-b.jpg" aria-label="Real-robot demonstration">
+              <source src="assets/insertion-b.mp4" type="video/mp4"> <a href="assets/insertion-b.mp4">Download the demonstration</a>.
+            </video>
+            <div class="video-meta">
+              <div><h3 id="video-title">Insertion B</h3><p id="video-model">TacWeave + π₀.₅ · 2× playback · Trial 14</p></div>
+              <a id="video-download" href="assets/insertion-b.mp4" download>Download MP4</a>
+            </div>
+            <p id="video-prompt" class="prompt">Align the black object with the matching black slot on top of the red fixture, then insert it into the slot.</p>
+            <p id="video-status" role="status"></p>
+          </div>
+          <div id="task-list" class="task-list" role="group" aria-label="Choose demonstration task"></div>
+        </div>
+        <p class="media-note">Each video shows one recorded trial at 2× speed. Bottle lifting uses SmolVLA + TacWeave. The other five tasks use π₀.₅ + TacWeave.</p>
+      </div>
+    </section>
+
+    <section id="results" class="results section wrap" aria-labelledby="results-title">
+      <div class="section-heading">
+        <p class="eyebrow">Experiments</p>
+        <h2 id="results-title">Manipulation success rates</h2>
+        <p>Mean success across eight UniVTAC tasks or six real-robot tasks, evaluated with two VLA backbones.</p>
+      </div>
+      <div class="result-top">
+        <div class="segmented" role="group" aria-label="Result environment">
+          <button type="button" class="active" data-result="simulation" aria-pressed="true">UniVTAC simulation</button>
+          <button type="button" data-result="real" aria-pressed="false">Real robot</button>
+        </div>
+        <p id="result-protocol">100 rollouts per task · 800 trials per method</p>
+      </div>
+      <div class="results-grid">
+        <div class="bar-chart" id="result-bars" role="group" aria-label="Average success rate comparison"></div>
+        <aside class="result-takeaway">
+          <p class="mini-label">Gain with π₀.₅</p>
+          <p id="gain-text"><strong>+22.75</strong><span>percentage points</span></p>
+          <p id="result-explanation">Mean success rises from 59.38% to 82.13% with π₀.₅ + TacWeave.</p>
+        </aside>
+      </div>
+      <details class="task-results"><summary>Per-task success rates</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Per-task success rate table"><table id="result-table"></table></div></details>
+      <div class="ablation-block">
+        <div>
+          <p class="eyebrow">Ablations</p>
+          <h3>Contributions of touch, memory and prediction</h3>
+          <p>With π₀.₅, current touch raises mean simulation success to 71.50%. Adding memory or contact prediction improves the mean further. Combining both reaches 82.13%.</p>
+        </div>
+        <div class="ablation-chart" role="group" aria-label="Ablation study mean simulation success rate">
+          <div><span>π₀.₅</span><i style="--score:59.38%"></i><b>59.38%</b></div>
+          <div><span>+ Current touch</span><i style="--score:71.5%"></i><b>71.50%</b></div>
+          <div><span>+ STM</span><i style="--score:73.75%"></i><b>73.75%</b></div>
+          <div><span>+ CEL</span><i style="--score:77.13%"></i><b>77.13%</b></div>
+          <div class="ours"><span>Full TacWeave</span><i style="--score:82.13%"></i><b>82.13%</b></div>
+        </div>
+      </div>
+      <p class="media-note">The +STM and +CEL variants each build on current tactile conditioning. Individual tasks can favor a partial variant or the vision-only baseline.</p>
+      <div class="platform">
+        <div class="section-heading">
+          <p class="eyebrow">Experimental setup</p>
+          <h3>Robot and simulation platforms</h3>
+          <p>The physical setup pairs a Franka Research 3 with three cameras and two GelSight Mini fingertip sensors. UniVTAC provides the eight simulation tasks.</p>
+        </div>
+        <figure class="paper-figure">
+          <button type="button" class="image-zoom" data-image="assets/platforms.webp" data-title="Real-robot and UniVTAC experimental platforms" aria-label="Enlarge experimental platforms">
+            <img src="assets/platforms.webp" alt="Three cameras and two GelSight Mini sensors on the real robot, alongside eight UniVTAC task scenes" loading="lazy" width="2600" height="1414">
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    <section id="resources" class="resources section" aria-labelledby="resources-title">
+      <div class="wrap resource-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Resources</p>
+          <h2 id="resources-title">Project resources</h2>
+          <p><cite>Remembering Touch to Act, Predicting Touch to Learn for Contact-Rich Manipulation</cite></p>
+        </div>
+        <div class="resource-links">
+          <a href="https://github.com/git-rain953/TacWeave" target="_blank" rel="noopener"><span>TacWeave on GitHub</span><small>Project introduction</small></a>
+          <a href="assets/motivation.pdf" target="_blank" rel="noopener"><span>Method overview figure</span><small>Vector figure · PDF</small></a>
+          <a href="assets/framework.pdf" target="_blank" rel="noopener"><span>Architecture figure</span><small>Vector figure · PDF</small></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="wordmark" href="#top">Tac<span>Weave</span></a><a href="#top">Back to top</a></footer>
+  <dialog id="image-dialog" aria-labelledby="image-title">
+    <div class="dialog-head"><h2 id="image-title"></h2><button type="button" id="close-dialog" aria-label="Close enlarged figure" autofocus>Close</button></div>
+    <img id="dialog-image" alt=""><a id="dialog-download" download>Download figure</a>
+  </dialog>
+</body>
+</html>
